@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PNW Regional Grid Model -- Insights</title>
+<title>PNW Regional Grid Model -- Power-Flow Analysis &amp; Data Center Mapping</title>
 <style>
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -72,6 +72,8 @@
   </div>
 </header>
 <article>
+<h1>Pacific Northwest Grid Model — Annual Power-Flow Analysis &amp; Data-Center Mapping</h1>
+<p>We developed a regional transmission-grid model and validated its hourly operating behavior over a full year of AC power-flow simulation (below). We have since integrated a consolidated inventory of Pacific Northwest data-center sites, mapped their locations against this same regional transmission network, and identified a plausible nearby model substation for each -- a starting point for evaluating where this emerging class of large loads sits relative to the existing grid. The two sections below cover each in turn.</p>
 <div class="disclaimer">Disclaimer: This dashboard presents simulated operating conditions from a research-oriented model of the Pacific Northwest transmission system. The model incorporates public data and engineering assumptions and does not represent actual grid operations. Results are intended for research, visualization, and comparative analysis and should not be used for operational decisions or assessments of individual transmission assets.</div>
 <h1>PNW Regional Model — Annual Baseline Results</h1>
 <p><em>2024-01-01 00:00 to 2024-12-31 23:00 (8,784 hours analyzed)</em></p>
@@ -160,11 +162,23 @@ real but rare, as the log-scale probability axis below makes visible.</p>
 <p>Branch thermal ratings are a reproduced voltage-class heuristic in these
 figures, not a measured nameplate limit, so the loading percentages above
 are a screening signal, not a certified violation.</p>
+<h1>Data Center Inventory &amp; Grid-Connection Mapping</h1>
+<p>A geographically resolved inventory of Pacific Northwest data-center facilities, cross-walked against three independent sources and matched to this model's own substations -- a starting point for evaluating where large, emerging loads sit relative to the existing transmission network, not a simulation of their electrical demand (nothing here is wired into the power-flow analysis above).</p>
+<h2>How the inventory was built</h2>
+<p>The starting point is the Pacific Northwest National Laboratory (PNNL) IM3 Open Source Data Center Atlas, a building-footprint dataset derived from OpenStreetMap. It was cross-walked against two further independent sources -- Compute Atlas, a public-records registry (zoning filings, permits, litigation records) built independently of OpenStreetMap, and Data Center Directory, which contributes substation voltage, distance, and balancing-authority data from OpenStreetMap power infrastructure and HIFLD (a US government source). A facility match between any two sources requires both geographic proximity <em>and</em> independent corroboration -- a strong name or operator match, never proximity by itself -- the same standard applied at every stage.</p>
+<h2>Deduplication and campus-level consolidation</h2>
+<p>PNNL's own 228 raw records were first resolved down to 105 distinct physical facilities, using only geometric and identity evidence strong enough to stand on its own -- shared campus geometry, or an exact name-and-operator match within a tightly clustered group of buildings -- never resolved on proximity alone. After merging in the other two sources, every pair of sites within 1km of each other was reviewed individually for whether they were the same physical location described twice; only merges independently corroborated by an exact coordinate match, a shared name root, or a documented tenant relationship were accepted, bringing the combined inventory from 148 down to 139 distinct sites.</p>
+<h2>Crosswalk to the transmission network</h2>
+<p>Each site's nearest modeled substation is found by plain geographic distance against this model's own 3,823-bus registry -- the same existing network described above, never a separately reconstructed one. The median facility sits <strong>0.94km</strong> from its nearest modeled substation, and nearly all are well under 10km (max <strong>8.0km</strong> among the sites shown here); 3 facilities farther than that from any modeled substation are excluded from this view, since no nearby point can meaningfully represent them. As elsewhere on this page, this is a geographic association, not a confirmed electrical interconnection -- no facility here has a verified utility connection or known demand in the underlying data.</p>
+<figure><img src="insights/datacenter_map.png" alt="Figure 5. Data-center facilities (green = operational, orange = under construction/expansion/planned, red = proposed) and their nearest modeled substations, against the same transmission network shown in Figure 1."><figcaption>Figure 5. Data-center facilities (green = operational, orange = under construction/expansion/planned, red = proposed) and their nearest modeled substations, against the same transmission network shown in Figure 1.</figcaption></figure>
+<h2>What the data shows</h2>
+<p><strong>136 sites</strong> are shown here after cross-walking and consolidation: <strong>104 operational</strong>, <strong>8 under construction, in expansion, or otherwise planned</strong>, and <strong>24 proposed</strong>. They concentrate in a few recognizable corridors -- greater Seattle, the Hillsboro/Portland/Vancouver area, the Boise/Nampa area, and the Hermiston/Umatilla corridor along the Columbia River -- visible as clusters in Figure 5, with <strong>59</strong> sites in Washington, <strong>57</strong> in Oregon, <strong>19</strong> in Idaho, and <strong>1</strong> in Montana.</p>
+<p>A documented, independently estimated, or utility interconnection-queue capacity figure exists for <strong>118 of 136 sites (87%)</strong> -- including <strong>9</strong> sites above 500 MW and <strong>15</strong> more in the 100–500 MW range -- with no capacity figure available anywhere for the remaining <strong>18</strong>. 4 further facilities carry an unresolved identity conflict between sources (e.g. two different operator names reported for what may be the same building) and are held out of this inventory entirely until that conflict is resolved, rather than guessed at.</p>
 </article>
 <footer>
-  This page is a static snapshot (see scripts/build_public_site.py / scripts/build_insights_static.py)
-  -- it carries no live data and no downloadable datasets. The full interactive dashboard,
-  with live maps, tables, and per-hour results, requires a login.
+  This page is a static snapshot -- it carries no live data and no downloadable datasets.
+  The full interactive dashboard, with live maps, tables, per-hour results, and the
+  Data Centers &amp; Grid Connections tab's facility-to-substation mapping, requires a login.
 </footer>
 </body>
 </html>
